@@ -1,0 +1,115 @@
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f4efe6;
+    -fx-background: #faf7f0;
+}
+
+.contenedor {
+    -fx-background-color: #faf7f0;
+}
+
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2b2b2b;
+}
+
+.subtitulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7a6a3a;
+}
+
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: #7a6a3a;
+}
+
+.button {
+    -fx-background-color: #2b2b2b;
+    -fx-text-fill: #e8c766;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-padding: 6 14 6 14;
+}
+
+.button:hover {
+    -fx-background-color: #444444;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.boton-principal {
+    -fx-background-color: #c9a227;
+    -fx-text-fill: #1f1a0a;
+    -fx-font-weight: bold;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #dcb73a;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #c9a227;
+    -fx-border-radius: 3;
+}
+
+.table-view {
+    -fx-border-color: #d9cfae;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #2b2b2b;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #2b2b2b;
+    -fx-border-color: #3a3a3a;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e8c766;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f1ead6;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e8c766;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1f1a0a;
+}
+
+.mensaje {
+    -fx-padding: 8 10 8 10;
+    -fx-border-width: 1;
+}
+
+.mensaje-exito {
+    -fx-background-color: #eef5ec;
+    -fx-border-color: #a9cfa1;
+    -fx-text-fill: #1e4620;
+}
+
+.mensaje-info {
+    -fx-background-color: #eef3f8;
+    -fx-border-color: #a8c1d9;
+    -fx-text-fill: #1f3a56;
+}
+
+.mensaje-error {
+    -fx-background-color: #fbeeee;
+    -fx-border-color: #e0a3a3;
+    -fx-text-fill: #8a1f1f;
+}
+
+.error-formulario {
+    -fx-text-fill: #8a1f1f;
+    -fx-font-weight: bold;
+}
