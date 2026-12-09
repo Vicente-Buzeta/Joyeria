@@ -1,0 +1,68 @@
+TALLER DE ORFEBRERÍA AURUM & PLATA
+==================================
+
+Integrantes: Damian Maldonado y Vicente Buzeta
+
+Ejecución: clase cl.duoc.orfebreria.Launcher (o mvn javafx:run).
+Antes de ejecutar, corre en tu motor el script de scripts/ (taller_mysql.sql o taller_oracle.sql)
+y revisa los datos de ConexionBD.
+
+
+ESTRUCTURA
+----------
+cl.duoc.orfebreria
+  Launcher, App              Inicio de la aplicación; App crea el DAO, el Repository y se los entrega al controlador.
+  model/                     Joya, Anillo, Collar, Reloj, ICertificable, Cliente.
+  dao/                       JoyaDAO (contrato), JoyaDAOImpl (JDBC), JoyaRepository, PersistenciaException.
+  conexion/ConexionBD        Datos de conexión, getConnection() y cerrar().
+  controller/                MainController (vista principal) y FormularioController (vista secundaria).
+resources/cl/duoc/orfebreria/view
+  main-view.fxml             Vista principal: búsqueda, tabla y acciones.
+  formulario-view.fxml       Vista secundaria: registrar y editar joyas.
+  styles.css                 Hoja de estilos de todas las vistas (tema dorado y carbón).
+scripts/                     taller_mysql.sql y taller_oracle.sql.
+
+
+ARQUITECTURA
+------------
+Vista (FXML + CSS) <-> Controlador <-> JoyaRepository <-> JoyaDAO (interfaz) <- JoyaDAOImpl <- Base de datos
+  Los controladores solo conocen JoyaRepository.
+  JoyaRepository solo conoce la interfaz JoyaDAO; no contiene SQL.
+  JoyaDAOImpl contiene todo el SQL (sentencias parametrizadas) y verifica las filas afectadas.
+  El modelo no conoce ni el DAO ni la conexión.
+
+
+MODELO
+------
+Joya (abstracta): codigo (JOY-####), cliente (referencia a Cliente), materialBase, pesoGramos (0,5 a 500,0), estado.
+  Estados en orden: Recibida, En taller, Control de calidad, Entregada. Se registra en Recibida.
+  avanzarEstado(), estaEntregada(), coincideCon(String).
+  Abstractos (polimorfismo): getTipo(), getDetalle(), getCapacidadMaxima(), calcularCostoEstimado().
+Anillo: talla (4 a 15) y tipo de engaste. Costo: 25.000 + 3.000 por gramo; +15.000 si el engaste no es "Sin piedra". Capacidad 15.
+Collar: largo (35 a 90 cm) y tipo de cierre. Costo: 30.000 + 2.500 por gramo; +8.000 si supera 60 cm. Capacidad 10.
+Reloj: tipo de maquinaria y resistencia (0 a 30 ATM). Costo: 40.000; +10.000 si no es Cuarzo; +5.000 si supera 5 ATM. Capacidad 8.
+ICertificable: generarCertificadoAutenticidad(); la implementan Anillo y Collar.
+Cliente: rut (con dígito verificador), nombreCompleto (mínimo 3 caracteres), telefono (9 dígitos) y la lista de sus joyas.
+  Máximo 4 joyas por cliente.
+Todos los set lanzan IllegalArgumentException con un mensaje que indica qué corregir.
+
+
+REGLAS DE NEGOCIO (JoyaRepository)
+----------------------------------
+R2  Máximo 4 joyas por cliente.
+R3  Máximo 15 anillos, 10 collares y 8 relojes sin entregar; las joyas Entregadas no cuentan.
+    Una joya que supere un límite se rechaza con un mensaje que indica el motivo.
+Sobrecarga: contarNoEntregadas(tipo) y contarNoEntregadas(tipo, codigoExcluido); buscarCliente(rut) y buscarCliente(lista, rut).
+
+
+REQUISITOS FUNCIONALES
+----------------------
+RF1  Botón "Nueva joya": abre el formulario (vista secundaria) con cliente registrado o cliente nuevo.
+RF2  Tabla con código, tipo, cliente, detalle, estado y costo estimado.
+RF3  Búsqueda en tiempo real por código, RUT o nombre del cliente (FilteredList).
+RF4  "Editar": el formulario se abre con los datos cargados; el código no se puede modificar.
+RF5  "Eliminar": pide confirmación.
+RF6  Al elegir el tipo, solo se habilitan los datos propios de ese tipo.
+RF7  styles.css aplicado en ambas vistas.
+RF8  Toda la información se guarda en MySQL u Oracle.
+Además: "Avanzar estado" (pasa al siguiente estado) y "Certificado" (anillos y collares).
