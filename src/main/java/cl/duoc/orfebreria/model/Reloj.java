@@ -38,6 +38,8 @@ public class Reloj extends Joya {
         this.tipoMaquinaria = tipoMaquinaria;
     }
 
+
+
     public int getResistenciaAtm() {
         return resistenciaAtm;
     }
