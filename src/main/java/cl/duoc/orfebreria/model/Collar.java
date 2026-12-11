@@ -18,6 +18,8 @@ public class Collar extends Joya implements ICertificable {
     private int largoCm;
     private String tipoCierre;
 
+
+
     public Collar(String codigo, Cliente cliente, String materialBase, double pesoGramos,
                   int largoCm, String tipoCierre) {
         super(codigo, cliente, materialBase, pesoGramos);
