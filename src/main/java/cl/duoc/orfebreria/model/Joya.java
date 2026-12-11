@@ -2,6 +2,8 @@ package cl.duoc.orfebreria.model;
 
 import java.util.List;
 
+
+//Clase Madre
 public abstract class Joya {
 
     public static final String ENTREGADA = "Entregada";
