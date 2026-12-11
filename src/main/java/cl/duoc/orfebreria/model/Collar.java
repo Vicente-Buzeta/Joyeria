@@ -38,6 +38,8 @@ public class Collar extends Joya implements ICertificable {
         this.largoCm = largoCm;
     }
 
+
+
     public String getTipoCierre() {
         return tipoCierre;
     }
