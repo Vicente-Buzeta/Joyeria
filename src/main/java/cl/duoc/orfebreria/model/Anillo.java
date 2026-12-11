@@ -21,6 +21,8 @@ public class Anillo extends Joya implements ICertificable {
     private int talla;
     private String tipoEngaste;
 
+
+
     public Anillo(String codigo, Cliente cliente, String materialBase, double pesoGramos,
                   int talla, String tipoEngaste) {
         super(codigo, cliente, materialBase, pesoGramos);
