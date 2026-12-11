@@ -43,6 +43,8 @@ public class Anillo extends Joya implements ICertificable {
         this.talla = talla;
     }
 
+
+
     public String getTipoEngaste() {
         return tipoEngaste;
     }
