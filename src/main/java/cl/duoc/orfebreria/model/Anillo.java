@@ -34,6 +34,8 @@ public class Anillo extends Joya implements ICertificable {
         return talla;
     }
 
+
+
     public void setTalla(int talla) {
         if (talla < TALLA_MINIMA || talla > TALLA_MAXIMA) {
             throw new IllegalArgumentException("La talla del anillo debe estar entre 4 y 15.");
