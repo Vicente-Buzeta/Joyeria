@@ -3,6 +3,9 @@ package cl.duoc.orfebreria.model;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Representa una joya de tipo anillo con talla y tipo de engaste.
+ */
 public class Anillo extends Joya implements ICertificable {
 
     public static final String TIPO = "Anillo";
