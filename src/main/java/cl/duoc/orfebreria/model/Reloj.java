@@ -25,6 +25,8 @@ public class Reloj extends Joya {
         setResistenciaAtm(resistenciaAtm);
     }
 
+
+
     public String getTipoMaquinaria() {
         return tipoMaquinaria;
     }
